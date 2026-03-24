@@ -1,0 +1,144 @@
+:root {
+  /* Backgrounds */
+  --bg: transparent; /* let the body gradient show through */
+  --code-bg: #f8fafc; /* very light neutral */
+
+  /* Borders & surfaces */
+  --border: #e2e8f0; /* subtle blue-gray border */
+
+  /* Accent (replaces purple with sky-blue) */
+  --accent: #0284c7; /* sky-600 */
+  --accent-bg: rgba(2, 132, 199, 0.12);
+  --accent-border: rgba(2, 132, 199, 0.4);
+
+  /* Text colors - Dark blue instead of pure black */
+  --text: #1e3a5f; /* Dark blue for body text */
+  --text-h: #293952; /* Dark blue for headings */
+  --text-secondary: #475569; /* Medium blue-gray for secondary text */
+  --text-muted: #94a3b8; /* Light blue-gray for subtle text */
+
+  /* UI helpers */
+  --social-bg: rgba(255, 255, 255, 0.6);
+
+  /* Shadow (slightly warmer + softer) */
+  --shadow:
+    rgba(15, 23, 42, 0.12) 0 10px 15px -3px,
+    rgba(15, 23, 42, 0.06) 0 4px 6px -2px;
+
+  --sans: "Rubik", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --heading: "Bungee", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Backgrounds */
+    --bg: transparent; /* let the body gradient show through */
+    --code-bg: #f8fafc; /* very light neutral */
+
+    /* Borders & surfaces */
+    --border: #e2e8f0; /* subtle blue-gray border */
+
+    /* Accent (replaces purple with sky-blue) */
+    --accent: #0284c7; /* sky-600 */
+    --accent-bg: rgba(2, 132, 199, 0.12);
+    --accent-border: rgba(2, 132, 199, 0.4);
+
+    /* UI helpers */
+    --social-bg: rgba(255, 255, 255, 0.6);
+
+    /* Shadow (slightly warmer + softer) */
+    --shadow:
+      rgba(15, 23, 42, 0.12) 0 10px 15px -3px,
+      rgba(15, 23, 42, 0.06) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+body {
+  margin: 0;
+
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f2fe, #fef3c7);
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h3,
+h4,
+p {
+  font-family: var(--sans);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
